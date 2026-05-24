@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Ganancias | Asegurate con Flor</title>
+  <meta name="description" content="Estimá si estás alcanzado por Impuesto a las Ganancias y qué deducciones podrías revisar." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <p class="eyebrow" id="periodoHeader">Período actualizado: enero-junio 2026</p>
+      <h1>Asesoría Personalizada en Impuesto a las Ganancias</h1>
+      <p class="subtitle">
+        Estimá si estás pagando Ganancias y qué deducciones podrías revisar.
+      </p>
+    </section>
+
+    <section class="card compact">
+      <label>
+        Período de cálculo
+        <select id="periodo">
+          <option value="2026_S1">Enero a junio 2026</option>
+          <option value="2026_S2">Julio a diciembre 2026</option>
+        </select>
+        <small id="periodoNota">Valores vigentes publicados para enero-junio 2026.</small>
+      </label>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>1</span>
+        <h2>Tus datos</h2>
+      </div>
+
+      <div class="grid two">
+        <label>
+          Nombre
+          <input id="nombre" type="text" placeholder="Florencia" autocomplete="given-name" required />
+          <small>Para personalizar tu resultado.</small>
+        </label>
+
+        <label>
+          Apellido
+          <input id="apellido" type="text" placeholder="Pérez" autocomplete="family-name" required />
+          <small>Completalo junto con tu nombre.</small>
+        </label>
+      </div>
+
+      <label>
+        WhatsApp
+        <input id="whatsapp" type="tel" placeholder="11 5060-7586" autocomplete="tel" required />
+        <small>Necesario para ver tu estimación.</small>
+      </label>
+
+      <details class="pin-box">
+        <summary>Acceso interno</summary>
+        <label>
+          PIN
+          <input id="pin" type="password" placeholder="Solo para uso interno" inputmode="numeric" />
+          <small>Usá el PIN para calcular libremente sin cargar datos.</small>
+        </label>
+      </details>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>2</span>
+        <h2>Información laboral</h2>
+      </div>
+
+      <label>
+        Sueldo bruto mensual
+        <input id="sueldoBruto" type="text" inputmode="numeric" value="3.000.046" />
+        <small>Es tu sueldo antes de descuentos. Lo encontrás en tu recibo como sueldo bruto o remuneración bruta.</small>
+      </label>
+
+      <div class="grid two">
+        <label>
+          Aguinaldo anual estimado
+          <input id="sac" type="text" inputmode="numeric" value="3.000.046" />
+          <small>Se completa automáticamente tomando como referencia un sueldo bruto anual equivalente: dos medios aguinaldos. Si tuviste aumentos, bonos o comisiones, podés modificarlo.</small>
+        </label>
+
+        <label>
+          Retenciones ya realizadas
+          <input id="retenciones" type="text" inputmode="numeric" value="0" />
+          <small>Si ya te retuvieron Ganancias durante el año, cargalo acá.</small>
+        </label>
+      </div>
+
+      <label>
+        Aportes obligatorios anuales
+        <input id="aportesObligatorios" type="text" inputmode="numeric" value="0" />
+        <small>Se calcula automáticamente como estimación de jubilación, obra social y PAMI. Para mayor precisión, podés reemplazarlo por el total anual que figure en tus recibos.</small>
+      </label>
+
+      <div class="grid two">
+        <label>
+          Hijos/as a cargo
+          <select id="hijos">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3 o más</option>
+          </select>
+          <small>Solo si corresponde informarlos como carga de familia.</small>
+        </label>
+
+        <label>
+          Cónyuge a cargo
+          <select id="conyuge">
+            <option value="no">No</option>
+            <option value="si">Sí</option>
+          </select>
+          <small>Si no estás segura/o, dejá “No”.</small>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>3</span>
+        <h2>Deducciones</h2>
+      </div>
+
+      <div class="grid two">
+        <label>
+          Seguro de vida
+          <input id="seguroVida" type="text" inputmode="numeric" value="0" />
+          <small>Total anual abonado en seguros deducibles.</small>
+        </label>
+
+        <label>
+          Total anual de alquiler pagado
+          <input id="alquiler" type="text" inputmode="numeric" value="0" />
+          <small>Ejemplo: si pagás $650.000 por mes, ingresá $7.800.000. Solo si el alquiler corresponde a tu vivienda, no sos titular de otro inmueble y tenés factura o comprobante equivalente.</small>
+        </label>
+
+        <label>
+          Medicina prepaga
+          <input id="prepaga" type="text" inputmode="numeric" value="0" />
+          <small>Monto anual abonado por cobertura médica privada.</small>
+        </label>
+
+        <label>
+          Servicio doméstico
+          <input id="servicioDomestico" type="text" inputmode="numeric" value="0" />
+          <small>Total anual si tenés personal registrado.</small>
+        </label>
+      </div>
+
+      <button id="calcularBtn" class="primary">Ver mi estimación</button>
+      <p id="error" class="error" aria-live="polite"></p>
+    </section>
+
+    <section id="resultado" class="result hidden">
+      <p class="eyebrow">Resultado estimado</p>
+      <h2 id="resultadoTitulo"></h2>
+      <p id="resultadoTexto"></p>
+
+      <div class="result-grid">
+        <div>
+          <span>Impuesto anual estimado</span>
+          <strong id="impuestoAnual">$ 0</strong>
+        </div>
+        <div>
+          <span>Retención mensual estimada</span>
+          <strong id="retencionMensual">$ 0</strong>
+        </div>
+        <div>
+          <span>Deducciones cargadas</span>
+          <strong id="deduccionesCargadas">$ 0</strong>
+        </div>
+        <div>
+          <span>Base imponible estimada</span>
+          <strong id="baseImponible">$ 0</strong>
+        </div>
+      </div>
+
+      <p class="advice">
+        Hay deducciones que se pueden revisar para que no pagues de más y para que parte de lo que hoy abonás se transforme en protección económica para vos y tu familia.
+      </p>
+
+      <a id="whatsappBtn" class="whatsapp" target="_blank" rel="noopener">
+        Quiero revisar mi caso por WhatsApp
+      </a>
+
+      <p class="small">
+        Estimación orientativa para empleados en relación de dependencia. Para mayor precisión, cargá los importes anuales según tus recibos de sueldo y SiRADIG. El resultado puede variar por bonos, horas extra, pluriempleo, topes legales, cambios normativos y la liquidación del empleador.
+      </p>
+    </section>
+
+    <section class="guide">
+      <p class="eyebrow">Guía rápida</p>
+      <h2>¿Cómo cargar deducciones en SiRADIG?</h2>
+
+      <div class="steps">
+        <article><strong>1</strong><p>Entrá a ARCA con clave fiscal y buscá <b>SiRADIG - Trabajador</b>.</p></article>
+        <article><strong>2</strong><p>Elegí el año fiscal y revisá tus datos personales.</p></article>
+        <article><strong>3</strong><p>Ingresá a <b>Carga de formulario</b> y luego a <b>Deducciones y desgravaciones</b>.</p></article>
+        <article><strong>4</strong><p>Cargá las deducciones que correspondan: seguro de vida, alquiler, prepaga, servicio doméstico, cargas de familia, entre otras.</p></article>
+        <article><strong>5</strong><p>Revisá y presioná <b>Enviar al empleador</b>. Si no lo enviás, no se informa.</p></article>
+      </div>
+
+      <a class="secondary" href="https://www.afip.gob.ar/572web/" target="_blank" rel="noopener">
+        Ver guía oficial de ARCA
+      </a>
+    </section>
+
+    <footer>
+      <strong>Asegurate con Flor ®</strong>
+      <span>Asesoramiento sin cargo</span>
+    </footer>
+  
+<section class="card">
+<h2>Deducciones avanzadas</h2>
+
+<label>
+Honorarios médicos
+<input id="honorariosMedicos" type="text" inputmode="numeric" value="0" />
+<small>La calculadora computa automáticamente el 40% permitido.</small>
+</label>
+
+<label>
+Gastos educativos
+<input id="gastosEducativos" type="text" inputmode="numeric" value="0" />
+<small>Total anual abonado. Se aplican topes vigentes.</small>
+</label>
+
+<label>
+Donaciones
+<input id="donaciones" type="text" inputmode="numeric" value="0" />
+<small>La calculadora aplica automáticamente el límite legal del 5%.</small>
+</label>
+
+<label>
+Intereses hipotecarios
+<input id="interesesHipotecarios" type="text" inputmode="numeric" value="0" />
+<small>Tope legal automático vigente.</small>
+</label>
+
+<label>
+Gastos de sepelio
+<input id="sepelio" type="text" inputmode="numeric" value="0" />
+<small>Tope legal automático vigente.</small>
+</label>
+
+<label>
+Hijos con discapacidad
+<input id="hijosDiscapacidad" type="number" min="0" value="0" />
+<small>Valor diferencial automático según ARCA.</small>
+</label>
+
+<label>
+Bonos / comisiones anuales
+<input id="bonos" type="text" inputmode="numeric" value="0" />
+<small>Ingresos adicionales gravados.</small>
+</label>
+</section>
+
+</main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

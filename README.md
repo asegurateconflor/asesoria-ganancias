@@ -1,1 +1,1 @@
-# asesoria-ganancias
+Versión completa de asesoría de Ganancias con deducciones avanzadas.
